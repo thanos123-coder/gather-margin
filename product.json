@@ -1,0 +1,33 @@
+{
+  "name": "Gather Margin",
+  "slug": "gather-margin",
+  "job": "Allocate book sections to printable signatures with allowed sheet counts while respecting recto starts and protected spreads.",
+  "category": "Creative production",
+  "color": "#874129",
+  "tint": "#fbe9da",
+  "story": "As a book designer, you have a seven-page essay and a two-page photograph that must open across facing pages. Putting the photo on pages 8 and 9 crosses an eight-page signature boundary. Compare a larger gathering with extra blanks before approving the layout.",
+  "tables": {
+    "sections": "In reading order give each unique section a positive integer pages count and a start rule of any, recto or spread. Each section stays within one signature. A spread needs at least two pages.",
+    "settings": "One row lists allowed positive whole sheet counts in sheets separated by pipes. Each folded sheet contributes four pages, starting on a right page."
+  },
+  "method": "Try every consecutive group of whole sections that fits each allowed capacity. Insert a leading blank where needed for odd recto or even spread starts. Fill remaining signature space with blanks. Keep the fewest sheets, then fewest signatures, for each prefix. Repeat with each individual start rule relaxed to measure its sheet cost. Limit to 80 sections and eight sizes.",
+  "handoff": "The binder checks signatures for sheet counts and padding. The layout table shows section starts and individual savings. Compare another sheet size or divide a long section at an approved boundary.",
+  "limits": "Interacting constraints make savings nonadditive. Confirm folding, paper thickness and printer requirements separately.",
+  "checks": "A four-page section fits one sheet. A spread starting a signature needs a leading blank. An oversized section returns no feasible plan.",
+  "pilot": "Compare with a hand-folded dummy. Check broken spreads, total sheets and placement corrections.",
+  "review": {
+    "change": "A compact page lookup covers every interior sheet, even when the proof displays only selected sheets.",
+    "guide": "In pageLookup, match the page range and parity. Start at firstSheet and apply sheetStep for each two-page increment. Subtract the page from pairSum to find its partner. Code users can call locatePage(result, page).",
+    "test": "In a 2,001-sheet signature, page 999 is on the front right of sheet 500 opposite page 7,006, even though the proof omits that sheet.",
+    "limit": "Lookup uses physical page numbers including blanks. Printed folios and page labels can differ."
+  },
+  "upgrade": {
+    "table": "sheetProof",
+    "title": "Proof the folded sheets",
+    "guide": "Read the four page positions for each sheet from the outside inward. Check blank and protected pages against the layout. Above 2,000 sheets the proof samples signature and section boundaries.",
+    "example": "The outer sheet pairs 12 with 1 on the front and 2 with 11 on the back. The photograph crosses sheets 2 and 3.",
+    "change": "A nested-sheet proof maps front and back page pairs to sections, planned blanks and protected openings.",
+    "limit": "The assumed layout uses left-to-right two-up nested folios. Confirm duplex orientation and folding with the printer."
+  },
+  "tip": "Proof the inclusive blank page ranges on both sides of each signature boundary. A trailing blank can sit directly beside a blank needed to start a spread."
+}

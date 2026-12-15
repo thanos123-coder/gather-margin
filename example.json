@@ -1,0 +1,24 @@
+{
+  "sections": [
+    {
+      "section": "Essay",
+      "pages": 7,
+      "start": "recto"
+    },
+    {
+      "section": "Harbor photograph",
+      "pages": 2,
+      "start": "spread"
+    },
+    {
+      "section": "Colophon",
+      "pages": 3,
+      "start": "any"
+    }
+  ],
+  "settings": [
+    {
+      "sheets": "2 | 3"
+    }
+  ]
+}
